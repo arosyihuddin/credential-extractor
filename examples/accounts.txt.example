@@ -1,0 +1,18 @@
+# Example credentials file - NEW FORMAT (Recommended)
+# Format: email:password
+# Provider is specified as command argument
+# Lines starting with # are comments
+
+# Example Kiro accounts
+user1@example.com:password123
+user2@example.com:password456
+user3@example.com:password789
+
+# You can add comments anywhere
+# Empty lines are ignored
+
+user4@example.com:password000
+user5@example.com:password111
+
+# Usage:
+# ./extractor extract batch kiro accounts.txt

@@ -1,0 +1,199 @@
+providers:
+  cursor:
+    enabled: true
+    login_url: "https://cursor.com/loginDeepControl"
+    timeout: 120s
+    selectors:
+      email: "input[type='email'], input[name='email']"
+      password: "input[type='password'], input[name='password']"
+      submit: "button[type='submit']"
+    custom:
+      authenticator_url: "https://authenticator.cursor.sh/"
+      poll_url: "https://api2.cursor.sh/auth/poll"
+      needs_callback_server: "false"
+
+  iflow:
+    enabled: true
+    login_url: "https://iflow.cn/login"
+    timeout: 120s
+    selectors:
+      email: "input[type='email'], input[name='username']"
+      password: "input[type='password'], input[name='password']"
+      submit: "button[type='submit']"
+    custom:
+      auth_url: "https://iflow.cn/oauth"
+      token_url: "https://iflow.cn/oauth/token"
+      client_id: "10009311001"
+      client_secret: "4Z3YjXycVsQvyGF1etiNlIBB4RsqSDtW"
+      api_key_url: "https://platform.iflow.cn/api/openapi/apikey"
+      needs_callback_server: "true"
+
+  gitlab:
+    enabled: true
+    login_url: "https://gitlab.com/users/sign_in"
+    timeout: 120s
+    selectors:
+      email: "input[name='user[login]']"
+      password: "input[name='user[password]']"
+      submit: "button[type='submit']"
+      consent_authorize: "button[value='Authorize']"
+    custom:
+      auth_url: "https://gitlab.com/oauth/authorize"
+      token_url: "https://gitlab.com/oauth/token"
+      scopes: "api read_user"
+      needs_callback_server: "true"
+
+  codex:
+    enabled: true
+    login_url: "https://platform.openai.com/login"
+    timeout: 120s
+    selectors:
+      email: "input[type='email']"
+      password: "input[type='password']"
+      submit: "button[type='submit']"
+    custom:
+      auth_url: "https://auth.openai.com/oauth/authorize"
+      token_url: "https://auth.openai.com/oauth/token"
+      client_id: "app_EMoamEEZ73f0CkXaXp7hrann"
+      scopes: "openid email profile offline_access"
+      needs_callback_server: "true"
+
+  claude:
+    enabled: true
+    login_url: "https://claude.ai/login"
+    timeout: 120s
+    selectors:
+      email: "input[type='email']"
+      password: "input[type='password']"
+      submit: "button[type='submit']"
+    custom:
+      auth_url: "https://claude.ai/oauth/authorize"
+      token_url: "https://api.anthropic.com/v1/oauth/token"
+      client_id: "9d1c250a-e61b-44d9-88ed-5944d1962f5e"
+      needs_callback_server: "true"
+
+  gemini:
+    enabled: true
+    login_url: "https://makersuite.google.com/"
+    timeout: 180s
+    selectors:
+      email: "input[type='email']"
+      email_next: "button#identifierNext"
+      password: "input[type='password']"
+      password_next: "button#passwordNext"
+      consent_allow: "button[data-action='allow']"
+    custom:
+      auth_url: "https://accounts.google.com/o/oauth2/v2/auth"
+      token_url: "https://oauth2.googleapis.com/token"
+      client_id: "681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j.apps.googleusercontent.com"
+      client_secret: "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"
+      scopes: "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile"
+      needs_callback_server: "true"
+
+  antigravity:
+    enabled: true
+    login_url: "https://console.cloud.google.com/"
+    timeout: 180s
+    selectors:
+      email: "input[type='email']"
+      email_next: "button#identifierNext"
+      password: "input[type='password']"
+      password_next: "button#passwordNext"
+      consent_allow: "button[data-action='allow']"
+    custom:
+      auth_url: "https://accounts.google.com/o/oauth2/v2/auth"
+      token_url: "https://oauth2.googleapis.com/token"
+      client_id: ""
+      client_secret: ""
+      scopes: "https://www.googleapis.com/auth/cloud-platform"
+      needs_callback_server: "true"
+
+  kiro:
+    enabled: true
+    login_url: "https://view.awsapps.com/start"
+    timeout: 180s
+    selectors:
+      # Social login buttons (priority)
+      google_login: "#signup-with-button-Google, button[data-testid='test-signup-with-button-Google'], button.social-login-button:contains('Google')"
+      github_login: "#signup-with-button-GitHub, button[data-testid='test-signup-with-button-GitHub']"
+      
+      # Email/password (fallback)
+      email: "input[type='email'], input[placeholder*='example.com'], input[name='email']"
+      email_next: "button:contains('Lanjutkan'), button[type='submit'], .awsui_button_vjswe_19dg5_157"
+      password: "input[type='password'], input[name='password']"
+      password_submit: "button:contains('Lanjutkan'), button[type='submit']"
+      
+      # Google OAuth selectors (after clicking Google button)
+      google_email: "input[type='email'], input[name='identifier'], input[id='identifierId']"
+      google_email_next: "button#identifierNext, button:contains('Next'), button:contains('Berikutnya')"
+      google_password: "input[type='password'], input[name='password'], input[name='Passwd']"
+      google_password_next: "button#passwordNext, button:contains('Next'), button:contains('Berikutnya')"
+      
+      # Device authorization
+      authorize: "button:contains('Allow'), button:contains('Izinkan'), button:contains('Authorize')"
+    custom:
+      auth_endpoint: "https://oidc.us-east-1.amazonaws.com"
+      needs_fingerprint: "true"
+      callback_port: "9876"
+      prefer_social_login: "true"
+
+  kimi:
+    enabled: true
+    login_url: "https://auth.kimi.com"
+    timeout: 180s
+    selectors:
+      email: "input[type='email'], input[name='email']"
+      password: "input[type='password'], input[name='password']"
+      submit: "button[type='submit']"
+      user_code: "input[name='user_code'], input[placeholder*='code']"
+      authorize: "button:contains('Authorize'), button:contains('Allow'), button:contains('授权')"
+    custom:
+      device_code_url: "https://auth.kimi.com/api/oauth/device_authorization"
+      token_url: "https://auth.kimi.com/api/oauth/token"
+      client_id: "17e5f671-d194-4dfb-9706-5516cb48c098"
+      needs_device_flow: "true"
+
+  codebuddy:
+    enabled: true
+    login_url: "https://copilot.tencent.com"
+    timeout: 180s
+    selectors:
+      email: "input[type='email'], input[name='username']"
+      password: "input[type='password'], input[name='password']"
+      submit: "button[type='submit']"
+      authorize: "button:contains('授权'), button:contains('Authorize'), button:contains('允许')"
+    custom:
+      base_url: "https://copilot.tencent.com"
+      state_url: "/v2/plugin/auth/state"
+      token_url: "/v2/plugin/auth/token"
+      needs_custom_polling: "true"
+
+  copilot:
+    enabled: true
+    login_url: "https://github.com/login"
+    timeout: 180s
+    selectors:
+      email: "input[name='login']"
+      password: "input[name='password']"
+      submit: "input[type='submit'], button[type='submit']"
+      authorize: "button[name='authorize'], button:contains('Authorize')"
+    custom:
+      device_code_url: "https://github.com/login/device/code"
+      token_url: "https://github.com/login/oauth/access_token"
+      client_id: "Iv1.b507a08c87ecfe98"
+      scope: "read:user user:email"
+      needs_device_flow: "true"
+
+  kilo:
+    enabled: true
+    login_url: "https://api.kilo.ai"
+    timeout: 180s
+    selectors:
+      email: "input[type='email'], input[name='email']"
+      password: "input[type='password'], input[name='password']"
+      submit: "button[type='submit']"
+      authorize: "button:contains('Authorize'), button:contains('Allow')"
+    custom:
+      base_url: "https://api.kilo.ai/api"
+      device_code_url: "/device-auth/codes"
+      needs_device_flow: "true"

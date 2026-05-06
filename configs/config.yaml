@@ -1,0 +1,21 @@
+browser:
+  headless: true
+  timeout: 30s
+  user_data_dir: ""
+  no_sandbox: false
+  disable_gpu: false
+
+extractors:
+  retry_attempts: 3
+  retry_delay: 5s
+  concurrent_limit: 1
+  default_timeout: 60s
+
+output:
+  directory: "./auths"
+  format: "json"
+  filename_pattern: "{provider}-{email}.json"
+
+logging:
+  level: "info"
+  file: "extractor.log"
